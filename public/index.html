@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouTube Growth Tools Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">▶</div>
+        <div>
+          <h1>YouTube Growth</h1>
+          <p>Creator AI Dashboard</p>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-tool="channel"><span>📊</span> Channel Analyzer</button>
+        <button class="nav-item" data-tool="video"><span>🎬</span> Video Analyzer</button>
+        <button class="nav-item" data-tool="viral"><span>🔥</span> Viral Topic Finder</button>
+        <button class="nav-item" data-tool="trending"><span>🌍</span> Trending Finder</button>
+        <button class="nav-item" data-tool="competitor"><span>⚔️</span> Competitor Analyzer</button>
+        <button class="nav-item" data-tool="niche"><span>💎</span> Niche Finder</button>
+        <button class="nav-item" data-tool="score"><span>🏆</span> Growth Score</button>
+      </nav>
+
+      <div class="api-box" id="apiStatus">
+        <span class="pulse"></span>
+        <div>
+          <strong>Checking API</strong>
+          <small>Server connection</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">All-in-One YouTube Creator Tool</span>
+          <h2 id="pageTitle">YouTube Channel Analyzer Tool</h2>
+          <p id="pageSub">Subscribers, views, upload consistency, SEO, engagement aur growth score analyze kare.</p>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-btn" id="copyApi">API Routes</button>
+          <a class="primary-link" target="_blank" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com">Get API Key</a>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <div class="hero-card big">
+          <div class="hero-content">
+            <span class="badge">LIVE API READY</span>
+            <h3>Professional YouTube Growth Suite</h3>
+            <p>Channel analysis, video SEO, viral topics, trending videos, competitor research, niche discovery aur 100-point growth score in one dashboard.</p>
+          </div>
+          <div class="hero-stat">
+            <strong>7</strong>
+            <span>Creator Tools</span>
+          </div>
+        </div>
+        <div class="hero-card mini">
+          <strong id="statTools">0</strong>
+          <span>Reports Generated</span>
+        </div>
+        <div class="hero-card mini">
+          <strong>API v3</strong>
+          <span>YouTube Data</span>
+        </div>
+      </section>
+
+      <section class="tool-panel active" id="tool-channel">
+        <div class="panel-head">
+          <div>
+            <h3>Channel Analyzer</h3>
+            <p>Channel ID, @handle ya URL paste kare.</p>
+          </div>
+        </div>
+        <form class="tool-form" data-endpoint="/api/channel-analyzer" data-render="channel">
+          <input name="input" placeholder="Example: @GoogleDevelopers ya channel URL" required />
+          <button type="submit">Analyze Channel</button>
+        </form>
+      </section>
+
+      <section class="tool-panel" id="tool-video">
+        <div class="panel-head">
+          <div>
+            <h3>Video Analyzer</h3>
+            <p>Title, tags, description, SEO, velocity, keyword density aur channel benchmark check kare.</p>
+          </div>
+        </div>
+        <form class="tool-form" data-endpoint="/api/video-analyzer" data-render="video">
+          <input name="input" placeholder="YouTube video URL ya video ID" required />
+          <button type="submit">Analyze Video</button>
+        </form>
+      </section>
+
+      <section class="tool-panel" id="tool-viral">
+        <div class="panel-head">
+          <div>
+            <h3>Viral Topic Finder</h3>
+            <p>Niche ke hisaab se viral topic ideas, hooks aur keywords nikale.</p>
+          </div>
+        </div>
+        <form class="tool-form multi" data-endpoint="/api/viral-topic-finder" data-render="viral">
+          <input name="niche" placeholder="Example: AI tools, Cricket news, Current affairs" required />
+          <select name="region">
+            <option value="IN">India</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="AE">UAE</option>
+          </select>
+          <select name="days">
+            <option value="30">Last 30 days</option><option value="60" selected>Last 60 days</option><option value="90">Last 90 days</option>
+          </select>
+          <button type="submit">Find Viral Topics</button>
+        </form>
+      </section>
+
+      <section class="tool-panel" id="tool-trending">
+        <div class="panel-head">
+          <div>
+            <h3>Trending Video Finder</h3>
+            <p>Country aur category ke according trending videos dikhaye.</p>
+          </div>
+        </div>
+        <form class="tool-form multi" data-endpoint="/api/trending-video-finder" data-render="trending">
+          <select name="region" id="trendingRegion" title="Country">
+            <option value="IN">India</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="CA">Canada</option><option value="AU">Australia</option><option value="AE">UAE</option><option value="PK">Pakistan</option><option value="BD">Bangladesh</option><option value="NP">Nepal</option><option value="SA">Saudi Arabia</option>
+          </select>
+          <select name="category" id="trendingCategory" title="YouTube Category">
+            <option value="0">All Categories</option>
+            <option value="1">Film & Animation</option><option value="2">Autos & Vehicles</option><option value="10">Music</option><option value="15">Pets & Animals</option><option value="17">Sports</option><option value="19">Travel & Events</option><option value="20">Gaming</option><option value="22">People & Blogs</option><option value="23">Comedy</option><option value="24">Entertainment</option><option value="25">News & Politics</option><option value="26">Howto & Style</option><option value="27">Education</option><option value="28">Science & Technology</option><option value="29">Nonprofits & Activism</option><option value="30">Movies</option><option value="43">Shows</option><option value="44">Trailers</option>
+          </select>
+          <select name="maxResults" title="Result Limit">
+            <option value="12">12 Videos</option><option value="24" selected>24 Videos</option><option value="36">36 Videos</option><option value="50">50 Videos</option>
+          </select>
+          <button type="submit">Show Trending</button>
+        </form>
+        <p class="helper-text">Category list live YouTube API se auto load hoti hai. API key na ho to fallback categories show hoti hain.</p>
+      </section>
+
+      <section class="tool-panel" id="tool-competitor">
+        <div class="panel-head">
+          <div>
+            <h3>Competitor Analyzer</h3>
+            <p>Competitor ke best videos, upload timing, keywords aur patterns analyze kare.</p>
+          </div>
+        </div>
+        <form class="tool-form" data-endpoint="/api/competitor-analyzer" data-render="competitor">
+          <input name="input" placeholder="Competitor channel @handle ya URL" required />
+          <button type="submit">Analyze Competitor</button>
+        </form>
+      </section>
+
+      <section class="tool-panel" id="tool-niche">
+        <div class="panel-head">
+          <div>
+            <h3>Niche Finder</h3>
+            <p>Low competition, demand, freshness, keywords, content gap aur monetization angle suggest kare.</p>
+          </div>
+        </div>
+        <form class="tool-form multi" data-endpoint="/api/niche-finder" data-render="niche">
+          <input name="seed" placeholder="Base topic: AI, Finance, Fitness, Current Affairs" required />
+          <select name="region"><option value="IN">India</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="AE">UAE</option></select>
+          <select name="intent" title="Content Format">
+            <option value="all">All Formats</option><option value="shorts">Shorts Ideas</option><option value="long">Long Video</option><option value="faceless">Faceless Channel</option><option value="hindi">Hindi Audience</option>
+          </select>
+          <button type="submit">Find Niches</button>
+        </form>
+        <p class="helper-text">Niche score live search videos ke views, engagement, recent uploads aur channel diversity se calculate hota hai.</p>
+      </section>
+
+      <section class="tool-panel" id="tool-score">
+        <div class="panel-head">
+          <div>
+            <h3>Growth Score Checker</h3>
+            <p>Channel ko 100 me se score: title, thumbnail, SEO, consistency, engagement.</p>
+          </div>
+        </div>
+        <form class="tool-form" data-endpoint="/api/growth-score-checker" data-render="score">
+          <input name="input" placeholder="Channel ID, @handle ya URL" required />
+          <button type="submit">Check Score</button>
+        </form>
+      </section>
+
+      <section class="results" id="results">
+        <div class="empty-state">
+          <div>🚀</div>
+          <h3>Report yaha show hoga</h3>
+          <p>Left side se tool choose kare, input dale aur Analyze button press kare.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

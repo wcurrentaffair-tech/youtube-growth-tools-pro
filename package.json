@@ -1,0 +1,16 @@
+{
+  "name": "youtube-growth-tools-pro",
+  "version": "1.0.0",
+  "description": "Professional YouTube Growth Tools dashboard using YouTube Data API v3",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["youtube", "growth", "analyzer", "seo", "viral-topic", "trending"],
+  "author": "CURRENT AFFAIR WORLD",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
